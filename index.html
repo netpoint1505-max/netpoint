@@ -84,13 +84,18 @@
                         </h1>
                         <span class="text-[10px] bg-cyan-400 text-slate-950 font-extrabold px-2 py-0.5 rounded-full uppercase">AI Smart Kiosk</span>
                     </div>
-                    <p class="text-[11px] text-indigo-200 mt-1">
-                        <i class="fa-solid fa-location-dot mr-1"></i>West Bengal, India • Auto-Crop, PVC PDF Upload & Print
-                    </p>
+                    <div class="flex items-center gap-2 flex-wrap mt-1">
+                        <p class="text-[11px] text-indigo-200">
+                            <i class="fa-solid fa-location-dot mr-1"></i>West Bengal, India • Auto-Crop, PVC PDF Upload & Print
+                        </p>
+                        <span id="cloud-status-badge" class="inline-flex items-center gap-1 text-[10px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30 px-2 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> Connecting...
+                        </span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Two Tab Switcher -->
+            <!-- Two Tab Switcher (Hidden for Customers, Shown in Admin Mode) -->
             <div id="top-tab-switcher" class="hidden flex bg-slate-950/50 p-1 rounded-xl border border-white/15 w-full sm:w-auto">
                 <button id="tab-customer" type="button" onclick="switchTab('customer')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-950 shadow-sm">
                     <i class="fa-solid fa-mobile-screen-button"></i>
@@ -196,7 +201,7 @@
                             </div>
                         </div>
                         <div class="flex flex-col items-center justify-center h-40 border-2 border-dashed border-indigo-300 bg-indigo-50/40 rounded-xl p-3 text-center relative overflow-hidden">
-                            <input type="file" id="input-id-front" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'front')">
+                            <input type="file" id="input-id-front" accept="image/*,application/pdf,.jpg,.jpeg,.png,.pdf" class="hidden" onchange="handleImageUpload(event, 'front')">
                             <input type="file" id="input-id-front-cam" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'front')">
                             <div id="placeholder-front" class="flex flex-col items-center w-full">
                                 <i class="fa-solid fa-id-badge text-2xl text-indigo-500 mb-1"></i>
@@ -223,7 +228,7 @@
                             </div>
                         </div>
                         <div class="flex flex-col items-center justify-center h-40 border-2 border-dashed border-slate-300 bg-slate-50 rounded-xl p-3 text-center relative overflow-hidden">
-                            <input type="file" id="input-id-back" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'back')">
+                            <input type="file" id="input-id-back" accept="image/*,application/pdf,.jpg,.jpeg,.png,.pdf" class="hidden" onchange="handleImageUpload(event, 'back')">
                             <input type="file" id="input-id-back-cam" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'back')">
                             <div id="placeholder-back" class="flex flex-col items-center w-full">
                                 <i class="fa-solid fa-address-card text-2xl text-slate-400 mb-1"></i>
@@ -259,12 +264,12 @@
                     </div>
 
                     <div class="flex flex-col items-center justify-center h-44 border-2 border-dashed border-teal-400 bg-teal-50/40 rounded-2xl p-4 text-center relative">
-                        <input type="file" id="input-pvc-pdf" accept="application/pdf,image/*" multiple class="hidden" onchange="handlePvcMultiUpload(event)">
+                        <input type="file" id="input-pvc-pdf" accept="application/pdf,image/*,.pdf,.jpg,.jpeg,.png" multiple class="hidden" onchange="handlePvcMultiUpload(event)">
                         <i class="fa-solid fa-file-circle-plus text-3xl text-teal-600 mb-2"></i>
                         <span class="text-sm font-bold text-teal-950">একসাথে অনেকগুলো PVC কার্ড PDF আপলোড করুন</span>
                         <span class="text-xs text-slate-500 mt-0.5 mb-3">কোনো প্রিন্ট আউট অপশন নেই — অটো-ক্রপ হয়ে সরাসরি অ্যাডমিন প্যানেলে চলে যাবে</span>
                         <button type="button" onclick="document.getElementById('input-pvc-pdf').click()" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold hover:bg-teal-700 transition inline-flex items-center gap-2 shadow-sm">
-                            <i class="fa-solid fa-upload"></i> এক বা একাধিক PDF সিলেক্ট করুন
+                            <i class="fa-solid fa-upload"></i> এক বা একাধিক PDF / ফাইল সিলেক্ট করুন
                         </button>
                     </div>
 
@@ -293,7 +298,7 @@
                         <button type="button" id="edit-crop-single" onclick="openCornerEditor('single')" class="hidden text-xs font-bold text-indigo-600 hover:underline"><i class="fa-solid fa-crop-simple mr-1"></i>কর্নার ম্যানুয়ালি অ্যাডজাস্ট করুন (4-Point Crop)</button>
                     </div>
                     <div class="flex flex-col items-center justify-center h-48 border-2 border-dashed border-indigo-300 bg-indigo-50/30 rounded-2xl p-4 text-center relative overflow-hidden">
-                        <input type="file" id="input-single" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'single')">
+                        <input type="file" id="input-single" accept="image/*,application/pdf,.jpg,.jpeg,.png,.pdf" class="hidden" onchange="handleImageUpload(event, 'single')">
                         <input type="file" id="input-single-cam" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'single')">
                         <div id="placeholder-single" class="flex flex-col items-center w-full">
                             <i id="single-upload-icon" class="fa-solid fa-file-arrow-up text-3xl text-indigo-500 mb-2"></i>
@@ -686,7 +691,7 @@
 
     <script>
         // ============================================================
-        // FIREBASE LIVE SYNC SETUP
+        // FIREBASE LIVE SYNC SETUP (netpoint-40370)
         // ============================================================
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyAfCxBsAikGD8TYHxVq44KD05nSdiRV47Y",
@@ -707,6 +712,18 @@
                 db = firebase.database();
             } catch (err) {
                 console.error('Firebase init error:', err);
+            }
+        }
+
+        function setCloudStatus(text, isOk) {
+            const badge = document.getElementById('cloud-status-badge');
+            if (!badge) return;
+            if (isOk) {
+                badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2 py-0.5 rounded-full';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${text}`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold bg-rose-400/20 text-rose-200 border border-rose-300/30 px-2 py-0.5 rounded-full';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> ${text}`;
             }
         }
 
@@ -738,6 +755,13 @@
         // --- Init ---
         window.addEventListener('DOMContentLoaded', () => {
             if (db) {
+                db.ref('.info/connected').on('value', (snap) => {
+                    if (snap.val() === true) {
+                        setCloudStatus('Online • Live Sync Active', true);
+                    } else {
+                        setCloudStatus('Offline / Reconnecting...', false);
+                    }
+                });
                 db.ref('netpoint_jobs').on('value', (snapshot) => {
                     const data = snapshot.val();
                     if (data) {
@@ -746,13 +770,19 @@
                         jobs = [];
                     }
                     renderAdminQueue();
+                }, (error) => {
+                    console.error('Firebase read error:', error);
+                    setCloudStatus('DB Rules Error', false);
+                    showToast('Firebase কানেকশন এরর! Rules চেক করুন।', 'error');
                 });
                 db.ref('netpoint_counter').on('value', (snap) => {
                     if (snap.exists()) tokenCounter = snap.val();
                 });
             } else {
+                setCloudStatus('Local Mode Only', false);
                 loadJobsFromStorage();
             }
+
             updateShopPosterQR();
             updatePricingAndQR();
             renderPreviewCanvas();
