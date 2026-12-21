@@ -688,15 +688,16 @@
         // ============================================================
         // FIREBASE LIVE SYNC SETUP (এখানে আপনার Firebase Config বসান)
         // ============================================================
-        const FIREBASE_CONFIG = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT.firebaseapp.com",
-            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-            projectId: "YOUR_PROJECT",
-            storageBucket: "YOUR_PROJECT.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
+        const firebaseConfig = {
+  apiKey: "AIzaSyDPGl_6JiMkZJDvheQlzHoh26f6EBPeihs",
+  authDomain: "netpoint-ca07b.firebaseapp.com",
+  databaseURL: "https://netpoint-ca07b-default-rtdb.firebaseio.com",
+  projectId: "netpoint-ca07b",
+  storageBucket: "netpoint-ca07b.firebasestorage.app",
+  messagingSenderId: "463074329539",
+  appId: "1:463074329539:web:ac0f260d530692dbf47376",
+  measurementId: "G-X5ZRXGBHR7"
+};
 
         let db = null;
         const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("YOUR_API_KEY");
