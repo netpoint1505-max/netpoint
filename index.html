@@ -91,7 +91,7 @@
             </div>
 
             <!-- Two Tab Switcher -->
-            <div class="flex bg-slate-950/50 p-1 rounded-xl border border-white/15 w-full sm:w-auto">
+            <div id="top-tab-switcher" class="hidden flex bg-slate-950/50 p-1 rounded-xl border border-white/15 w-full sm:w-auto">
                 <button id="tab-customer" type="button" onclick="switchTab('customer')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-950 shadow-sm">
                     <i class="fa-solid fa-mobile-screen-button"></i>
                     <span>Customer Portal (কাস্টমার)</span>
@@ -616,7 +616,7 @@
             </div>
             <div class="flex gap-2.5">
                 <button type="button" onclick="closeTokenModal(false)" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-200 transition">নতুন আপলোড</button>
-                <button type="button" onclick="closeTokenModal(true)" class="flex-1 py-3 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm hover:bg-indigo-700 transition">অ্যাডমিন প্যানেল</button>
+                <button id="btn-token-admin" type="button" onclick="closeTokenModal(true)" class="hidden flex-1 py-3 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm hover:bg-indigo-700 transition">অ্যাডমিন প্যানেল</button>
             </div>
         </div>
     </div>
@@ -688,16 +688,15 @@
         // ============================================================
         // FIREBASE LIVE SYNC SETUP (এখানে আপনার Firebase Config বসান)
         // ============================================================
-       const firebaseConfig = {
-  apiKey: "AIzaSyDPGl_6JiMkZJDvheQlzHoh26f6EBPeihs",
-  authDomain: "netpoint-ca07b.firebaseapp.com",
-  databaseURL: "https://netpoint-ca07b-default-rtdb.firebaseio.com",
-  projectId: "netpoint-ca07b",
-  storageBucket: "netpoint-ca07b.firebasestorage.app",
-  messagingSenderId: "463074329539",
-  appId: "1:463074329539:web:117b1b212c1be024f47376",
-  measurementId: "G-JXDLYEKZ47"
-};
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+            projectId: "YOUR_PROJECT",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
 
         let db = null;
         const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("YOUR_API_KEY");
@@ -760,7 +759,12 @@
             initCornerEditorEvents();
 
             const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('mode') === 'admin') {
+            const isAdminMode = urlParams.get('mode') === 'admin';
+            if (isAdminMode) {
+                const switcher = document.getElementById('top-tab-switcher');
+                if (switcher) switcher.classList.remove('hidden');
+                const tokenAdminBtn = document.getElementById('btn-token-admin');
+                if (tokenAdminBtn) tokenAdminBtn.classList.remove('hidden');
                 switchTab('admin');
             }
 
