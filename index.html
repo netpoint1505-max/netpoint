@@ -689,14 +689,14 @@
         // FIREBASE LIVE SYNC SETUP
         // ============================================================
         const FIREBASE_CONFIG = {
-            apiKey: "AIzaSyDPGl_6JiMkZJDvheQlzHoh26f6EBPeihs",
-            authDomain: "netpoint-ca07b.firebaseapp.com",
-            databaseURL: "https://netpoint-ca07b-default-rtdb.firebaseio.com",
-            projectId: "netpoint-ca07b",
-            storageBucket: "netpoint-ca07b.firebasestorage.app",
-            messagingSenderId: "463074329539",
-            appId: "1:463074329539:web:ac0f260d530692dbf47376",
-            measurementId: "G-X5ZRXGBHR7"
+            apiKey: "AIzaSyAfCxBsAikGD8TYHxVq44KD05nSdiRV47Y",
+            authDomain: "netpoint-40370.firebaseapp.com",
+            databaseURL: "https://netpoint-40370-default-rtdb.firebaseio.com",
+            projectId: "netpoint-40370",
+            storageBucket: "netpoint-40370.firebasestorage.app",
+            messagingSenderId: "731128584388",
+            appId: "1:731128584388:web:78bbe57c55838213ca1191",
+            measurementId: "G-PVX4768N5C"
         };
 
         let db = null;
@@ -762,32 +762,14 @@
             const urlParams = new URLSearchParams(window.location.search);
             const isAdminMode = urlParams.get('mode') === 'admin' || window.location.hash === '#admin';
             if (isAdminMode) {
-                const switcher = document.getElementById('top-tab-switcher');
-                if (switcher) switcher.classList.remove('hidden');
-                const tokenAdminBtn = document.getElementById('btn-token-admin');
-                if (tokenAdminBtn) tokenAdminBtn.classList.remove('hidden');
+                enableAdminUI();
                 switchTab('admin');
             }
 
             // Secret 3-tap logo unlock for Admin Panel
             const logoEl = document.getElementById('netpoint-logo');
             if (logoEl) {
-                let logoTaps = 0;
-                let tapTimer = null;
-                logoEl.addEventListener('click', () => {
-                    logoTaps++;
-                    clearTimeout(tapTimer);
-                    tapTimer = setTimeout(() => { logoTaps = 0; }, 1200);
-                    if (logoTaps >= 3) {
-                        logoTaps = 0;
-                        const switcher = document.getElementById('top-tab-switcher');
-                        if (switcher) switcher.classList.remove('hidden');
-                        const tokenAdminBtn = document.getElementById('btn-token-admin');
-                        if (tokenAdminBtn) tokenAdminBtn.classList.remove('hidden');
-                        switchTab('admin');
-                        showToast('Admin Panel আনলক করা হয়েছে!', 'success');
-                    }
-                });
+                logoEl.addEventListener('click', handleLogoTap);
             }
 
             const savedPrinter = localStorage.getItem('net_point_default_printer');
@@ -817,35 +799,6 @@
             if (switcher) switcher.classList.remove('hidden');
             const tokenAdminBtn = document.getElementById('btn-token-admin');
             if (tokenAdminBtn) tokenAdminBtn.classList.remove('hidden');
-        }
-
-            const savedPrinter = localStorage.getItem('net_point_default_printer');
-            if (savedPrinter) {
-                selectedPrinter = savedPrinter;
-                const defSel = document.getElementById('admin-default-printer');
-                if (defSel) defSel.value = savedPrinter;
-            }
-        });
-
-        let logoTapCount = 0;
-        let logoTapTimer = null;
-        function handleLogoAdminTap() {
-            logoTapCount++;
-            clearTimeout(logoTapTimer);
-            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
-            if (logoTapCount >= 3) {
-                logoTapCount = 0;
-                enableAdminPanelView();
-                showToast('অ্যাডমিন প্যানেল আনলক করা হয়েছে!', 'success');
-            }
-        }
-
-        function enableAdminPanelView() {
-            const switcher = document.getElementById('top-tab-switcher');
-            if (switcher) switcher.classList.remove('hidden');
-            const tokenAdminBtn = document.getElementById('btn-token-admin');
-            if (tokenAdminBtn) tokenAdminBtn.classList.remove('hidden');
-            switchTab('admin');
         }
 
         function saveDefaultPrinter() {
